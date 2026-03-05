@@ -20,7 +20,10 @@ def conditional_caster(
     condition: callable,
     spell: callable
 ) -> callable:
-    return spell if condition() else "Spell fizzled"
+    return (
+        lambda *a, **kw: spell(*a, **kw) if condition(*a, **kw)
+        else "Spell fizzled"
+    )
 
 
 def spell_sequence(spells: list[callable]) -> callable:
@@ -56,11 +59,15 @@ if __name__ == "__main__":
     # conditional caster
     print("Testing conditional caster...")
 
-    def condition() -> bool:
-        return True
+    def condition(x: str) -> bool:
+        if x:
+            return True
+        else:
+            return False
 
     conditional = conditional_caster(condition, heal)
     print("Conditional caster result:", conditional("Dragon"))
+    print("Conditional caster result:", conditional(""))
     print()
 
     # spell sequence
