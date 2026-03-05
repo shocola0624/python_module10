@@ -45,7 +45,7 @@ def spell_dispatcher() -> callable:
         return "Unknown input type!"
 
     @dispatcher.register
-    def _(x: int) -> dict[str, Any]:
+    def _(x: int) -> str:
         return f"damaged {x}"
 
     @dispatcher.register
